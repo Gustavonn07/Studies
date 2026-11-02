@@ -1,0 +1,22 @@
+[
+    {
+        "nome": "Julia",
+        "pontuacao_total": 830,
+        "media": 276.67
+    },
+    {
+        "nome": "Ana",
+        "pontuacao_total": 650,
+        "media": 216.67
+    },
+    {
+        "nome": "Lucas",
+        "pontuacao_total": 530,
+        "media": 176.67
+    },
+    {
+        "nome": "Pedro",
+        "pontuacao_total": 320,
+        "media": 106.67
+    }
+]

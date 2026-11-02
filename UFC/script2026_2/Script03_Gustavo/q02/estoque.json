@@ -1,0 +1,17 @@
+[
+    {
+        "produto": "Mouse",
+        "preco": 50.0,
+        "quantidade": 10
+    },
+    {
+        "produto": "Teclado",
+        "preco": 120.0,
+        "quantidade": 3
+    },
+    {
+        "produto": "Monitor",
+        "preco": 900.0,
+        "quantidade": 2
+    }
+]

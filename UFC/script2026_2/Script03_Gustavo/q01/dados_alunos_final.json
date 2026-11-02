@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Ana",
+        "average_grade": 7.75,
+        "status": "Aprovado"
+    },
+    {
+        "name": "Carlos",
+        "average_grade": 5.5,
+        "status": "Reprovado"
+    },
+    {
+        "name": "Mariana",
+        "average_grade": 8.75,
+        "status": "Aprovado"
+    }
+]

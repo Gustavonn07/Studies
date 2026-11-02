@@ -18,7 +18,7 @@
 
 // SHA-1/thumbprint do certificado conhecido.
 constexpr wchar_t KNOWN_THUMBPRINT[] =
-    L"B3F1E372C0C51897404A297EBC8EE7E6E5C3A052";
+    L"b3f1e372c0c51897404a297ebc8ee7e6e5c3a052";
 
 // Obtém o certificado utilizado pelo signer do arquivo.
 PCCERT_CONTEXT GetSignerCertificate(WINTRUST_DATA &WinTrustData)

@@ -1,0 +1,7 @@
+[
+ {"eleitor": "João", "voto": "Python"},
+ {"eleitor": "Maria", "voto": "Java"},
+ {"eleitor": "Pedro", "voto": "Python"},
+ {"eleitor": "Ana", "voto": "JavaScript"},
+ {"eleitor": "Lucas", "voto": "Python"}
+]

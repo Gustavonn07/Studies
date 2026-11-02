@@ -1,0 +1,1 @@
+cat ./alunos.txt | grep -E ^[0-9]+$

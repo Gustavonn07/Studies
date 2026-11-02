@@ -1,0 +1,6 @@
+[
+ {"descricao": "Supermercado", "categoria": "Alimentação", "valor": 350},
+ {"descricao": "Cinema", "categoria": "Lazer", "valor": 80},
+ {"descricao": "Internet", "categoria": "Serviços", "valor": 120},
+ {"descricao": "Restaurante", "categoria": "Alimentação", "valor": 150}
+]

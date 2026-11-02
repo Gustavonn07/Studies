@@ -1,0 +1,9 @@
+imagem.png
+imagem.jpg
+imagem.jpeg
+imagem.svg
+imagem_de_batata.png
+imagem_de_pessoa.jpg
+imagem_texto.svg
+imagem02.png
+imagem03.jpg

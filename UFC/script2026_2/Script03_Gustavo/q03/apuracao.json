@@ -1,0 +1,17 @@
+{
+    "total_votos": 5,
+    "votos_por_linguagem": {
+        "Python": 3,
+        "Java": 1,
+        "JavaScript": 1
+    },
+    "percentuais": {
+        "Python": 60.0,
+        "Java": 20.0,
+        "JavaScript": 20.0
+    },
+    "vencedores": [
+        "Python"
+    ],
+    "votos_duplicados": 0
+}

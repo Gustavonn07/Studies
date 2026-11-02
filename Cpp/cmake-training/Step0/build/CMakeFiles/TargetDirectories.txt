@@ -1,0 +1,3 @@
+C:/Users/gusta/Documents/Projetos/Studies/Cpp/cmake-training/Step0/build/CMakeFiles/hello.dir
+C:/Users/gusta/Documents/Projetos/Studies/Cpp/cmake-training/Step0/build/CMakeFiles/edit_cache.dir
+C:/Users/gusta/Documents/Projetos/Studies/Cpp/cmake-training/Step0/build/CMakeFiles/rebuild_cache.dir

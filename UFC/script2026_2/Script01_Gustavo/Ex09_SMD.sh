@@ -1,0 +1,1 @@
+cat ./smd_codes.txt | grep -E ^SMD[0-9]{4}$

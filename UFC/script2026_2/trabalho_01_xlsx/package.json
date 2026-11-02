@@ -1,0 +1,16 @@
+{
+  "name": "trabalho_01_xlsx",
+  "version": "1.0.0",
+  "description": "",
+  "main": "processar.js",
+  "scripts": {
+    "run": "node processar.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

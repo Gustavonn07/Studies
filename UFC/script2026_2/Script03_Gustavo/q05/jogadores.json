@@ -1,0 +1,6 @@
+[
+ {"nome": "Lucas", "partidas": [100, 250, 180]},
+ {"nome": "Ana", "partidas": [300, 150, 200]},
+ {"nome": "Pedro", "partidas": [120, 110, 90]},
+ {"nome": "Julia", "partidas": [250, 280, 300]}
+]

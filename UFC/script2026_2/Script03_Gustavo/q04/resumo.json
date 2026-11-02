@@ -1,0 +1,13 @@
+{
+    "total_gasto": 700,
+    "gastos_por_categoria": {
+        "Alimentação": 500,
+        "Lazer": 80,
+        "Serviços": 120
+    },
+    "categoria_maior_gasto": [
+        "Alimentação"
+    ],
+    "limite_mensal": 100.0,
+    "situacao": "Limite ultrapassado"
+}

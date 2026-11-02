@@ -1,0 +1,1 @@
+cat ./arquivos.txt | grep jpg$
