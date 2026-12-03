@@ -1,3 +1,5 @@
+import "./App.css";
+
 import { useState } from "react";
 
 interface SignatureInfo {
@@ -59,69 +61,153 @@ export default function App() {
   };
 
   return (
-    <div
-      style={{ maxWidth: 720, margin: "2rem auto", fontFamily: "sans-serif" }}>
-      <h1>Resumo de assinatura digital</h1>
+    <main className="container">
+      <header className="header">
+        <span className="subtitle">SIGNATURE ANALYZER</span>
+        <h1>Resumo de assinatura digital</h1>
+        <p>Analise certificados e valide assinaturas de arquivos PDF e PE.</p>
+      </header>
 
-      <input
-        type="file"
-        accept=".pdf,.exe,.dll,.sys"
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-      />
-      <button onClick={handleSubmit} disabled={!file || loading}>
-        {loading ? "Analisando..." : "Analisar"}
-      </button>
+      <section className="upload-section">
+        <label htmlFor="file-upload" className="file-label">
+          Selecionar arquivo
+        </label>
 
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
+        <input
+          id="file-upload"
+          type="file"
+          accept=".pdf,.exe,.dll,.sys"
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+        />
+
+        <div className="upload-actions">
+          <span className="file-name">
+            {file ? file.name : "Nenhum arquivo selecionado"}
+          </span>
+
+          <button onClick={handleSubmit} disabled={!file || loading}>
+            {loading ? "Analisando..." : "Analisar arquivo"}
+          </button>
+        </div>
+      </section>
+
+      {error && <div className="error-message">{error}</div>}
 
       {result && (
-        <>
-          <h2>
-            {result.fileName} ({result.format.toUpperCase()}):{" "}
-            {result.signatureCount} assinatura(s)
-          </h2>
-          {result.signatureCount === 0 && <p>Nenhuma assinatura encontrada.</p>}
-
-          {result.signatures.map((s) => (
-            <div
-              key={s.fieldName}
-              style={{
-                border: "1px solid #ccc",
-                borderRadius: 8,
-                padding: 16,
-                marginBottom: 16,
-              }}>
-              <h3>{s.fieldName}</h3>
-              <p>
-                <b>Assinante:</b> {s.signer}
-              </p>
-              <p>
-                <b>Emissor:</b> {s.issuer}
-              </p>
-              <p>
-                <b>Assinado em:</b> {formatDate(s.signedAt)}
-              </p>
-              <p>
-                <b>Certificado válido:</b> {formatDate(s.certValidFrom)} até{" "}
-                {formatDate(s.certValidUntil)}
-              </p>
-              <p>
-                <b>Algoritmo de hash:</b> {s.hashAlgorithm}
-              </p>
-              <p>
-                <b>Documento íntegro:</b> {s.intact ? "✅ Sim" : "❌ Não"}
-              </p>
-              <p>
-                <b>Assinatura válida:</b> {s.valid ? "✅ Sim" : "❌ Não"}
-              </p>
-              <p>
-                <b>Cadeia confiável:</b>{" "}
-                {s.trusted ? "✅ Sim" : "⚠️ Não verificada"}
-              </p>
+        <section className="results">
+          <div className="results-header">
+            <div>
+              <span className="subtitle">RESULTADO DA ANÁLISE</span>
+              <h2>{result.fileName}</h2>
             </div>
-          ))}
-        </>
+
+            <span className="format-badge">{result.format.toUpperCase()}</span>
+          </div>
+
+          <div className="summary">
+            <div className="summary-item">
+              <span>Assinaturas encontradas</span>
+              <strong>{result.signatureCount}</strong>
+            </div>
+          </div>
+
+          {result.signatureCount === 0 && (
+            <div className="empty-state">
+              <h3>Nenhuma assinatura encontrada</h3>
+              <p>O arquivo não possui assinaturas digitais identificáveis.</p>
+            </div>
+          )}
+
+          <div className="signature-list">
+            {result.signatures.map((s) => (
+              <article className="signature-card" key={s.fieldName}>
+                <div className="card-header">
+                  <h3>{s.fieldName}</h3>
+                  <span className={s.valid ? "status valid" : "status invalid"}>
+                    {s.valid ? "Válida" : "Inválida"}
+                  </span>
+                </div>
+
+                <div className="info-grid">
+                  <div className="info-item">
+                    <span>Assinante</span>
+                    <strong>{s.signer}</strong>
+                  </div>
+
+                  <div className="info-item">
+                    <span>Emissor</span>
+                    <strong>{s.issuer}</strong>
+                  </div>
+
+                  <div className="info-item">
+                    <span>Número de série</span>
+                    <strong>{s.serialNumber}</strong>
+                  </div>
+
+                  <div className="info-item">
+                    <span>Assinado em</span>
+                    <strong>{formatDate(s.signedAt)}</strong>
+                  </div>
+
+                  <div className="info-item">
+                    <span>Início da validade</span>
+                    <strong>{formatDate(s.certValidFrom)}</strong>
+                  </div>
+
+                  <div className="info-item">
+                    <span>Fim da validade</span>
+                    <strong>{formatDate(s.certValidUntil)}</strong>
+                  </div>
+
+                  <div className="info-item">
+                    <span>Algoritmo de hash</span>
+                    <strong>{s.hashAlgorithm}</strong>
+                  </div>
+                </div>
+
+                <div className="validation-section">
+                  <h4>Verificações</h4>
+
+                  <div className="validation-list">
+                    <div className="validation-item">
+                      <span>Integridade do documento</span>
+                      <span
+                        className={
+                          s.intact ? "status valid" : "status invalid"
+                        }>
+                        {s.intact ? "Íntegro" : "Comprometido"}
+                      </span>
+                    </div>
+
+                    <div className="validation-item">
+                      <span>Validade da assinatura</span>
+                      <span
+                        className={s.valid ? "status valid" : "status invalid"}>
+                        {s.valid ? "Válida" : "Inválida"}
+                      </span>
+                    </div>
+
+                    <div className="validation-item">
+                      <span>Confiança da cadeia</span>
+                      <span
+                        className={
+                          s.trusted ? "status valid" : "status warning"
+                        }>
+                        {s.trusted ? "Confiável" : "Não confiável"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="signature-summary">
+                  <span>Resumo</span>
+                  <p>{s.summary}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
-    </div>
+    </main>
   );
 }
